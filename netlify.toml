@@ -1,0 +1,16 @@
+# The React app lives in a subfolder, so Netlify needs to be told where to build from.
+[build]
+  base = "citizen-complaint-system"
+  # Install dependencies first so react-scripts is available even when the build runs without an install step.
+  command = "npm install --no-audit --no-fund && npm run build"
+  publish = "build"
+
+[build.environment]
+  # Create React App fails the build on lint warnings when CI=true; keep warnings non-fatal.
+  CI = "false"
+
+# Serve index.html for any route so client-side navigation and page refreshes work.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
